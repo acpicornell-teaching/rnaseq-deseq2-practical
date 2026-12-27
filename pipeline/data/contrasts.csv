@@ -1,0 +1,4 @@
+id,variable,reference,target,blocking
+Treg_vs_CD4_naive,condition,CD4_naive,Treg,batch
+Treg_vs_CD8_naive,condition,CD8_naive,Treg,batch
+CD4_naive_vs_CD8_naive,condition,CD8_naive,CD4_naive,batch

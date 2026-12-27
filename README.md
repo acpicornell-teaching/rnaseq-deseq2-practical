@@ -29,7 +29,7 @@ Sigue los documentos en este orden, de arriba abajo:
 |---|---|
 | **Estudio** | Monaco *et al.*, *Cell Reports* 2019 ([doi:10.1016/j.celrep.2019.01.041](https://doi.org/10.1016/j.celrep.2019.01.041)), GEO [GSE107011](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE107011) |
 | **Muestras** | 12: Treg, CD4 naive y CD8 naive de la sangre de 4 donantes sanos |
-| **Procesado** | nf-core/rnaseq 3.28.0 (STAR + Salmon, GENCODE v50) |
+| **Procesado** | nf-core/rnaseq 3.28.0 (STAR + Salmon, GENCODE v50); los scripts están en [pipeline/](pipeline/) |
 | **Punto de partida** | La matriz de cuentas por gen (`data/`), ya incluida: no hay que descargar ni alinear nada |
 
 ## Qué hace el análisis
@@ -57,6 +57,7 @@ rnaseq-deseq2-practical/
 ├── locks/              # Entorno exacto por plataforma (conda-lock)
 ├── data/               # Matriz de cuentas y metadatos de las muestras
 ├── scripts/            # El análisis
+├── pipeline/           # Cómo se obtuvo la matriz de cuentas (no hace falta para la práctica)
 ├── tools/              # Comprobaciones del entorno y del repositorio
 └── out/                # Resultados (se crea al ejecutar el análisis)
 ```

@@ -1,0 +1,6 @@
+# Gene filter of nf-core/differentialabundance: keep the genes with 10 counts or more in at
+# least 4 samples (the size of a group), as in the DESeq2 practical.
+# These two go in a params file because release 2.0.0 reads numbers given on the command line
+# as text and its validation rejects them.
+filtering_min_abundance: 10
+filtering_min_samples: 4

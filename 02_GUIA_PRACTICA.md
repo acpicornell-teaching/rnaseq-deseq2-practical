@@ -73,7 +73,8 @@ Las preguntas son sencillas y conocemos buena parte de la respuesta, que es just
 
 No partimos de los FASTQ. Las lecturas (12-22 millones de pares de 2 × 50 bases por muestra) ya se procesaron con
 **nf-core/rnaseq 3.28.0** (STAR + Salmon, anotación GENCODE v50), el pipeline de la clase 05. De sus resultados
-usamos un solo fichero: la matriz de cuentas por gen.
+usamos un solo fichero: la matriz de cuentas por gen. Los scripts con los que se hizo están en la carpeta
+[`pipeline/`](pipeline/); no hacen falta para la práctica.
 
 ```
 Lecturas → nf-core/rnaseq (STAR + Salmon) → Matriz de cuentas → DESeq2 → Genes diferenciales → Biología

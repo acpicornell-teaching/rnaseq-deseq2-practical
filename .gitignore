@@ -1,6 +1,19 @@
 # Results (written again by the analysis)
 out/
 
+# The pipeline that produced the count matrix: local settings, downloads, logs and work files
+pipeline/site.env
+pipeline/logs/
+pipeline/work/
+pipeline/.nextflow*
+pipeline/data/raw/
+pipeline/data/msigdb/
+pipeline/data/ena_runs.tsv
+pipeline/data/runs.tsv
+pipeline/data/samplesheet.csv
+pipeline/data/metadata.csv
+pipeline/data/da_samplesheet.csv
+
 # R
 .Rhistory
 .RData
