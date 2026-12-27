@@ -15,6 +15,9 @@ Se ejecutan desde esta carpeta, en orden:
 | 3 | `sbatch scripts/03_rnaseq.sbatch` | nf-core/rnaseq 3.28.0: de los FASTQ a las matrices de cuentas (`out/rnaseq/`) |
 | 4 | `sbatch scripts/04_differentialabundance.sbatch` | nf-core/differentialabundance 2.0.0: expresión diferencial e informe (`out/differentialabundance/`) |
 | 5 | `sbatch scripts/05_gsea.sbatch` | GSEA sobre la comparación Treg frente a CD4 naive (`out/gsea/`) |
+| 6 | `bash scripts/06_david_lists.sh` | Las dos listas de genes para DAVID (`data/david/`) |
+
+Las listas del paso 6 ya están incluidas en [`data/david/`](data/david/): los 705 genes diferenciales de Treg frente a CD4 naive y, como fondo, los 15 737 genes contrastados. En [DAVID](https://davidbioinformatics.nih.gov) se suben con el identificador `OFFICIAL_GENE_SYMBOL` y la especie *Homo sapiens*.
 
 La matriz de la práctica es `out/rnaseq/star_salmon/salmon.merged.gene_counts_length_scaled.tsv`, y `data/metadata.csv` es la tabla de muestras que escribe el paso 1.
 
