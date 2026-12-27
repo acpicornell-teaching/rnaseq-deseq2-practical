@@ -1,0 +1,37 @@
+# R and the packages of the practical, at the versions its guide was run with.
+#
+# Students install from the lock file of their platform (01_INSTALACION.md), which also fixes
+# every dependency. After changing a version here, regenerate the lock files:
+#
+#   conda-lock lock --kind explicit -f environment.yml \
+#       --filename-template 'locks/conda-{platform}.lock'
+#
+# then run the analysis again and update the results quoted in 02_GUIA_PRACTICA.md.
+#
+# The Bioconductor packages are those of Bioconductor 3.22 (R 4.5), the newest release that
+# bioconda ships for both platforms.
+name: deseq2
+channels:
+  - conda-forge
+  - bioconda
+platforms:
+  - linux-64
+  - osx-arm64
+dependencies:
+  - r-base=4.5
+  - bioconductor-deseq2=1.50.2
+  - bioconductor-limma
+  - bioconductor-clusterprofiler=4.18.4
+  - bioconductor-enrichplot=1.30.5
+  - bioconductor-org.hs.eg.db=3.22.0
+  - r-tidyverse
+  - r-pheatmap
+  - r-rcolorbrewer
+  - r-hexbin
+  - r-ggvenn
+  - r-cluster
+  - r-factoextra
+  - r-ggplotify
+  - r-patchwork
+  - r-ggrepel
+  - r-here

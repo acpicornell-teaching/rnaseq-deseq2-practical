@@ -1,0 +1,3 @@
+# The answers to the exercises are stored encrypted (git-crypt).
+04_SOLUCIONES.md filter=git-crypt diff=git-crypt
+.gitattributes !filter !diff

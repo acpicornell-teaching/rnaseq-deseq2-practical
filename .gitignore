@@ -1,0 +1,18 @@
+# Results (written again by the analysis)
+out/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# System and editor files
+.DS_Store
+._*
+Thumbs.db
+*~
+*.swp
+
+# Local configuration
+.claude/
