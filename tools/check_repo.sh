@@ -33,7 +33,9 @@ for commit in $(git rev-list "$@"); do
   # git check-attr prints, for every path, three fields: path, attribute, value.
   while IFS= read -r -d '' path && IFS= read -r -d '' _ && IFS= read -r -d '' filter; do
     if [ "$filter" = "git-crypt" ]; then
-      header=$(git cat-file blob "$commit:$path" | head -c 10 | od -An -c | tr -d ' \n')
+      # Only the first bytes are read. Through a plain pipe git would be stopped by SIGPIPE on a
+      # large file (an encrypted image) and, with pipefail, the whole check would end there.
+      header=$(head -c 10 <(git cat-file blob "$commit:$path") | od -An -c | tr -d ' \n')
       if [ "$header" != '\0GITCRYPT\0' ]; then
         fail "$short $path: marked for git-crypt but stored in clear"
       fi
