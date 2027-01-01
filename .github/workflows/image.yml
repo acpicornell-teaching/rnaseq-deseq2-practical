@@ -1,0 +1,54 @@
+name: image
+
+# Builds the fallback image of 01_INSTALACION.md (plan B), tries it with the commands of the
+# guide and, only if they work, publishes it to ghcr.io.
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - locks/conda-linux-64.lock
+      - .github/workflows/image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --platform linux/amd64 -t deseq2-practical .
+
+      - name: The check of the environment passes in the container
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+              -v "$PWD":/practical deseq2-practical bash tools/check_env.sh
+
+      - name: The analysis runs in the container and writes its results to the folder
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+              -v "$PWD":/practical deseq2-practical Rscript scripts/deseq2_analysis.R
+          test -s out/DEG_results_Treg_vs_CD4.csv
+          test -s out/plots/qc/PCA_plot.png
+
+      - name: Publish the image
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "${GITHUB_TOKEN}" | docker login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin
+          for tag in latest "${GITHUB_SHA::7}"; do
+            docker tag deseq2-practical "${IMAGE}:${tag}"
+            docker push "${IMAGE}:${tag}"
+          done
