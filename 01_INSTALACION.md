@@ -127,6 +127,18 @@ mamba deactivate
 mamba env remove -n deseq2 -y
 ```
 
+### `Segmentation fault` o `caught segfault` al cargar un paquete en R
+
+Pasa si ya tenías otro R 4.5 en el ordenador con paquetes propios (en Mac, en `~/Library/R`) y cargas un
+paquete por tu cuenta: el R del entorno encuentra primero los tuyos, que no están hechos para él.
+El script de la práctica y `tools/check_env.sh` ya lo evitan. Si abres R tú, escribe esto antes de cargar nada:
+
+```r
+.libPaths(.Library)
+```
+
+Tu R de siempre y sus paquetes no cambian.
+
 ### "mamba activate" no funciona / Shell not initialized
 
 ```bash
