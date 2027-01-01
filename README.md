@@ -16,6 +16,9 @@ Sigue los documentos en este orden, de arriba abajo:
 
 `04_SOLUCIONES.md` está cifrado: hasta el paso 4 se ve como un fichero ilegible. Es lo esperado.
 
+¿El entorno del paso 1 no se instala en tu ordenador? La guía de instalación tiene un
+[plan B con Docker](01_INSTALACION.md#plan-b-usar-docker).
+
 ## Requisitos
 
 - **Linux**, **macOS** (Apple Silicon) o **Windows** (via WSL2)
@@ -55,6 +58,7 @@ rnaseq-deseq2-practical/
 ├── 01_ … 04_ *.md      # Los documentos de arriba
 ├── environment.yml     # R, paquetes y versiones
 ├── locks/              # Entorno exacto por plataforma (conda-lock)
+├── Dockerfile          # Plan B: el mismo entorno en un contenedor de Docker
 ├── data/               # Matriz de cuentas y metadatos de las muestras
 ├── scripts/            # El análisis
 ├── pipeline/           # Cómo se obtuvo la matriz de cuentas (no hace falta para la práctica)

@@ -170,12 +170,16 @@ Solo si el entorno no se instala en tu ordenador y [Problemas comunes](#problema
 Tendrás el mismo R y los mismos paquetes, pero dentro de un contenedor de Docker.
 
 1. Instala [Docker Desktop](https://docs.docker.com/get-started/get-docker/) y ábrelo.
-2. En la carpeta de la práctica, construye la imagen. Se hace una sola vez y tarda unos 5 minutos:
+2. Entra en la carpeta de la práctica y descarga la imagen (1,2 GB). Se hace una sola vez:
 
    ```bash
    cd ~/rnaseq-deseq2-practical
-   docker build --platform linux/amd64 -t deseq2-practical .
+   docker pull --platform linux/amd64 ghcr.io/acpicornell-teaching/rnaseq-deseq2-practical
+   docker tag ghcr.io/acpicornell-teaching/rnaseq-deseq2-practical deseq2-practical
    ```
+
+   Si la descarga falla, puedes construirla tú en su lugar (unos 5 minutos):
+   `docker build --platform linux/amd64 -t deseq2-practical .`
 
 3. Comprueba que funciona. Deberías ver las seis líneas `ok` del paso 5:
 
