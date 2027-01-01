@@ -161,3 +161,45 @@ Ya habías descargado la práctica. Entra en la carpeta y sigue con el paso 3:
 ```bash
 cd ~/rnaseq-deseq2-practical
 ```
+
+---
+
+## Plan B: usar Docker
+
+Solo si el entorno no se instala en tu ordenador y [Problemas comunes](#problemas-comunes) no lo arregla.
+Tendrás el mismo R y los mismos paquetes, pero dentro de un contenedor de Docker.
+
+1. Instala [Docker Desktop](https://docs.docker.com/get-started/get-docker/) y ábrelo.
+2. En la carpeta de la práctica, construye la imagen. Se hace una sola vez y tarda unos 5 minutos:
+
+   ```bash
+   cd ~/rnaseq-deseq2-practical
+   docker build --platform linux/amd64 -t deseq2-practical .
+   ```
+
+3. Comprueba que funciona. Deberías ver las seis líneas `ok` del paso 5:
+
+   ```bash
+   docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+       -v "$PWD":/practical deseq2-practical bash tools/check_env.sh
+   ```
+
+Con Docker no hay entorno que activar: sáltate `mamba activate deseq2` y, siempre desde la carpeta de la
+práctica, cambia estos dos comandos de la guía.
+
+En lugar de `Rscript scripts/deseq2_analysis.R`:
+
+```bash
+docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+    -v "$PWD":/practical deseq2-practical Rscript scripts/deseq2_analysis.R
+```
+
+En lugar de `R`:
+
+```bash
+docker run --rm -it --platform linux/amd64 --user "$(id -u):$(id -g)" \
+    -v "$PWD":/practical deseq2-practical
+```
+
+Los resultados aparecen igualmente en la carpeta `out/` de la práctica. En un Mac con Apple Silicon va algo
+más lento que la instalación normal.

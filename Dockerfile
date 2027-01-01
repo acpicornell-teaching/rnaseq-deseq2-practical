@@ -4,12 +4,13 @@
 # The image holds the software only. The folder of the practical (guide, script, data) is
 # mounted when the container starts, and the results are written back to it:
 #
-#   docker build -t deseq2-practical .
+#   docker build --platform linux/amd64 -t deseq2-practical .
 #   docker run --rm -it --platform linux/amd64 --user "$(id -u):$(id -g)" \
 #       -v "$PWD":/practical deseq2-practical Rscript scripts/deseq2_analysis.R
 #
 # linux/amd64 only: it is the Linux platform that has a lock file. On an Apple Silicon Mac
-# Docker runs it under emulation, which is slower; --platform avoids its warning there.
+# Docker runs it under emulation, which is slower. Give --platform to both commands there:
+# an image built without it is not found by a run that asks for it.
 FROM --platform=linux/amd64 mambaorg/micromamba:2.10.0@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198
 
 LABEL org.opencontainers.image.source="https://github.com/acpicornell-teaching/rnaseq-deseq2-practical" \
